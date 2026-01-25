@@ -1,0 +1,8 @@
+config BR2_PACKAGE_PYTHON_SHAMIR_MNEMONIC
+	bool "python-shamir-mnemonic"
+	depends on BR2_PACKAGE_PYTHON3
+	help
+	  Reference implementation of SLIP-0039: Shamir's Secret-Sharing
+	  for Mnemonic Codes.
+
+	  https://github.com/trezor/python-shamir-mnemonic

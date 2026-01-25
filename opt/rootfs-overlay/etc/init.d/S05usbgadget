@@ -1,0 +1,3 @@
+#!/bin/sh
+# Placeholder - USB gadget networking disabled for security
+exit 0

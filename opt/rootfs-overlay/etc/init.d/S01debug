@@ -1,0 +1,78 @@
+#!/bin/sh
+# Debug script - captures boot info to FAT boot partition
+
+# Try to mount boot partition for logging
+mkdir -p /boot
+
+# Try different possible device names
+mount /dev/mmcblk0p1 /boot 2>/dev/null || \
+mount /dev/sda1 /boot 2>/dev/null || \
+mount /dev/vda1 /boot 2>/dev/null || true
+
+# Check if mount succeeded by testing write
+if touch /boot/.writetest 2>/dev/null; then
+    rm /boot/.writetest
+    LOGFILE="/boot/debug.log"
+else
+    # Fallback to tmp (won't persist but shows script runs)
+    LOGFILE="/tmp/debug.log"
+fi
+
+start() {
+    echo "=== SeedSigner Debug Log ===" > $LOGFILE
+    echo "Date: $(date)" >> $LOGFILE
+
+    echo "" >> $LOGFILE
+    echo "=== Full dmesg ===" >> $LOGFILE
+    dmesg >> $LOGFILE 2>&1
+
+    echo "" >> $LOGFILE
+    echo "=== Framebuffer devices ===" >> $LOGFILE
+    ls -la /dev/fb* >> $LOGFILE 2>&1
+
+    echo "" >> $LOGFILE
+    echo "=== /sys/class/graphics ===" >> $LOGFILE
+    ls -la /sys/class/graphics/ >> $LOGFILE 2>&1
+
+    echo "" >> $LOGFILE
+    echo "=== I2C devices ===" >> $LOGFILE
+    ls -la /dev/i2c* >> $LOGFILE 2>&1
+
+    echo "" >> $LOGFILE
+    echo "=== Input devices ===" >> $LOGFILE
+    ls -la /dev/input/ >> $LOGFILE 2>&1
+    cat /proc/bus/input/devices >> $LOGFILE 2>&1
+
+    echo "" >> $LOGFILE
+    echo "=== SPI devices ===" >> $LOGFILE
+    ls -la /dev/spi* >> $LOGFILE 2>&1
+
+    echo "" >> $LOGFILE
+    echo "=== USB devices ===" >> $LOGFILE
+    ls -la /dev/ttyUSB* /dev/ttyACM* >> $LOGFILE 2>&1
+
+    echo "" >> $LOGFILE
+    echo "=== PCSC status ===" >> $LOGFILE
+    pcscd --version >> $LOGFILE 2>&1
+
+    echo "" >> $LOGFILE
+    echo "=== Python modules ===" >> $LOGFILE
+    python3 -c "import smartcard; print('pyscard OK')" >> $LOGFILE 2>&1
+    python3 -c "import pysatochip; print('pysatochip OK')" >> $LOGFILE 2>&1
+    python3 -c "import shamir_mnemonic; print('shamir_mnemonic OK')" >> $LOGFILE 2>&1
+    python3 -c "import PIL; print('PIL OK')" >> $LOGFILE 2>&1
+    python3 -c "import embit; print('embit OK')" >> $LOGFILE 2>&1
+
+    sync
+}
+
+case "$1" in
+  start)
+    start
+    ;;
+  *)
+    echo "Usage: $0 {start}"
+    exit 1
+esac
+
+exit 0

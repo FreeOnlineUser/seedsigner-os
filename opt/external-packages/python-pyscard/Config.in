@@ -1,0 +1,9 @@
+config BR2_PACKAGE_PYTHON_PYSCARD
+	bool "python-pyscard"
+	depends on BR2_PACKAGE_PCSC_LITE
+	depends on BR2_PACKAGE_PYTHON3
+	select BR2_PACKAGE_HOST_SWIG
+	help
+	  Python wrapper for PC/SC smart card library (pyscard).
+
+	  https://pyscard.sourceforge.io/

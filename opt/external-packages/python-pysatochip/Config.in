@@ -1,0 +1,11 @@
+config BR2_PACKAGE_PYTHON_PYSATOCHIP
+	bool "python-pysatochip"
+	depends on BR2_PACKAGE_PYTHON3
+	select BR2_PACKAGE_PYTHON_PYSCARD
+	select BR2_PACKAGE_PYTHON_CRYPTOGRAPHY
+	select BR2_PACKAGE_PYTHON_ECDSA
+	select BR2_PACKAGE_PYTHON_PYAES
+	help
+	  Python library for Satochip and SeedKeeper hardware wallets.
+
+	  https://github.com/Toporin/pysatochip

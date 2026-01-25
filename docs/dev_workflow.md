@@ -2,6 +2,11 @@
 
 Each time the `docker compose up` command runs, a full build from scratch is performed. You can optionally run `docker compose up -d` in detached mode by adding the `-d` flag. This will run the container in the background. To have faster development cycles you'll likely want to avoid building the OS from scratch each time. To avoid recreating the docker image/container each time, you have a few different routes. One such route is to pass the options `--no-op` (which is the default) to the `SS_ARGS` env variable when running `docker-compose up`. This will cause the container to skip the build steps but keep the container running in the background until you explicitly stop it. You can then launch a shell session into the container and work interactively, running any specific build commands you desire.
 
+First make sure that the submodules are in sync:
+```bash
+git submodule update --recursive
+```
+
 Using docker compose will start the container (create new container if one does not already exist) without building an image
 ```bash
 SS_ARGS="--no-op" docker compose up -d --no-recreate
@@ -31,6 +36,27 @@ or
 Or you can use any of the Buildroot customization commands like `make menuconfig` or `linux-menuconfig`  from the `/output` directory
 
 Move images manually built with `make` with the command `mv images/seedsigner_os.img /images/`
+
+
+## "Disk full" troubleshooting
+If your build fails with the following:
+```
+The partition table has been altered.
+Syncing disks.
+mkfs.fat 4.2 (2021-01-31)
+Disk full
+make[1]: *** [Makefile:815: target-post-image] Error 1
+make: *** [Makefile:23: _all] Error 2
+```
+
+You just need to edit the `post-image-seedsigner.sh` script in your target board's `board/` subdir (e.g. opt/pi0/board/). Edit this section:
+
+```
+# Create disk image.
+dd if=/dev/zero of=disk.img bs=1M count=26 #26 MB
+```
+
+Increase the `count` to create a larger disk image and then re-run your build.
 
 
 ## Image Location and Naming
