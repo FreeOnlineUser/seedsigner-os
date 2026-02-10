@@ -18,8 +18,9 @@ help()
       --pi0         Build for pi0 and pi0w
       --pi2         Build for pi2
       --pi02w       Build for pi02w and pi3
-      --pi4         Build for pi4 and pi4cmio
-  
+      --pi4             Build for pi4 and pi4cmio
+      --pi0-smartcard   Build for pi0 with smartcard + DPI touchscreen
+
   Options:
   -h, --help           Display a help screen and quit 
       --dev            Builds developer version of images
@@ -182,6 +183,9 @@ while (( "$#" )); do
   --pi4)
     PI4_FLAG=0; ((ARCH_CNT=ARCH_CNT+1)); shift
     ;;
+  --pi0-smartcard)
+    PI0_SMARTCARD_FLAG=0; ((ARCH_CNT=ARCH_CNT+1)); shift
+    ;;
   --no-clean)
     NOCLEAN=0; shift
     ;;
@@ -300,6 +304,11 @@ fi
 # build for pi4
 if ! [ -z ${PI4_FLAG} ]; then
   build_image "pi4${DEVARG}" "${CLEAN_ARG}" "${SKIPREPO_ARG}"
+fi
+
+# build for pi0-smartcard
+if ! [ -z ${PI0_SMARTCARD_FLAG} ]; then
+  build_image "pi0-smartcard" "${CLEAN_ARG}" "${SKIPREPO_ARG}"
 fi
 
 exit 0

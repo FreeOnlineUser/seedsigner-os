@@ -1,0 +1,13 @@
+diff --git a/package/python-pypa-build/python-pypa-build.mk b/package/python-pypa-build/python-pypa-build.mk
+index 1234567..abcdefg 100644
+--- a/package/python-pypa-build/python-pypa-build.mk
++++ b/package/python-pypa-build/python-pypa-build.mk
+@@ -12,6 +12,7 @@ PYTHON_PYPA_BUILD_LICENSE_FILES = LICENSE
+ PYTHON_PYPA_BUILD_SETUP_TYPE = setuptools
+ HOST_PYTHON_PYPA_BUILD_DEPENDENCIES = \
+ 	host-python-packaging \
+-	host-python-pep517
++	host-python-pep517 \
++	host-python-tomli
+
+ $(eval $(host-python-package))

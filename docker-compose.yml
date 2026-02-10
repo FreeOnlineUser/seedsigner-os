@@ -6,6 +6,12 @@ services:
     volumes:
       - ./opt:/opt
       - ./images:/images
-      - ./.ccache:/root/.cache/ccache
-      - ./.buildroot-ccache:/root/.buildroot-ccache
+      - ccache:/root/.cache/ccache
+      - buildroot-ccache:/root/.buildroot-ccache
+      - buildroot-output:/output
     command: "${SS_ARGS:---no-op}"
+
+volumes:
+  ccache:
+  buildroot-ccache:
+  buildroot-output:
